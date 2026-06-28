@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F6F3;
+      --surface: #FFFFFF;
+      --border: #E8E5DF;
+      --navy: #1B2A4A;
+      --navy-light: #2E4170;
+      --sage: #6B8F71;
+      --sage-light: #EDF2EE;
+      --mauve: #9B7E8B;
+      --mauve-light: #F5EFF2;
+      --amber: #C9973A;
+      --amber-light: #FDF5E6;
+      --red: #B85C5C;
+      --red-light: #FBEAEA;
+      --text: #1B2A4A;
+      --text-secondary: #6B7280;
+      --text-light: #9CA3AF;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .header {
+      background: var(--navy);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left .brand {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+    }
+
+    .header-left .brand span { color: #A8C5B5; }
+
+    .header-left .tagline {
+      font-size: 11px;
+      color: #8FA3BF;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .header-right { text-align: right; }
+
+    .header-right .date {
+      font-size: 13px;
+      color: #CBD5E1;
+      font-weight: 300;
+    }
+
+    .header-right .prepared {
+      font-size: 11px;
+      color: #8FA3BF;
+      margin-top: 3px;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #6FCF97;
+      border-radius: 50%;
+      margin-right: 5px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .confidential-bar {
+      background: var(--mauve-light);
+      border-bottom: 1px solid #E8D8E2;
+      padding: 6px 40px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--mauve);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weather-strip {
+      background: var(--navy-light);
+      color: #CBD5E1;
+      font-size: 11px;
+      padding: 6px 40px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 40px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      margin-top: 32px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+
+    .kpi-card.navy::before { background: var(--navy); }
+    .kpi-card.sage::before { background: var(--sage); }
+    .kpi-card.amber::before { background: var(--amber); }
+    .kpi-card.red::before { background: var(--red); }
+    .kpi-card.mauve::before { background: var(--mauve); }
+
+    .kpi-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .kpi-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub { font-size: 11px; color: var(--text-light); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .card-meta { font-size: 11px; color: var(--text-light); }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    th {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      padding: 10px 20px;
+      text-align: left;
+      background: #FAFAF9;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 13px 20px;
+      font-size: 13px;
+      border-bottom: 1px solid #F3F2EF;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFAF9; }
+
+    .item-name { font-weight: 500; color: var(--text); }
+    .item-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .time-cell { font-weight: 500; color: var(--navy); white-space: nowrap; font-size: 12px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .badge-ready { background: var(--sage-light); color: var(--sage); }
+    .badge-pending { background: var(--amber-light); color: var(--amber); }
+    .badge-urgent { background: var(--red-light); color: var(--red); }
+    .badge-high { background: var(--red-light); color: var(--red); }
+    .badge-medium { background: var(--amber-light); color: var(--amber); }
+    .badge-low { background: var(--sage-light); color: var(--sage); }
+    .badge-confirmed { background: var(--sage-light); color: var(--sage); }
+    .badge-inprogress { background: var(--mauve-light); color: var(--mauve); }
+    .badge-done { background: var(--sage-light); color: var(--sage); }
+    .badge-blocked { background: var(--red-light); color: var(--red); }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 16px;
+    }
+
+    .priorities-list { padding: 6px 0; }
+
+    .priority-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #F3F2EF;
+    }
+
+    .priority-item:last-child { border-bottom: none; }
+
+    .priority-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--border);
+      line-height: 1;
+      min-width: 24px;
+    }
+
+    .priority-text { font-size: 13px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+    .priority-note { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+
+    .tz-row {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tz-item {
+      flex: 1;
+      padding: 14px 20px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .tz-item:last-child { border-right: none; }
+
+    .tz-city {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 6px;
+    }
+
+    .tz-time {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--navy);
+    }
+
+    .tz-label { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="brand">Day<span>Brief</span></div>
+    <div class="tagline">Executive Morning Briefing</div>
+  </div>
+  <div class="header-right">
+    <div class="date" id="currentDate"></div>
+    <div class="prepared"><span class="live-dot"></span>Prepared by Joyce Gonzales · Remote EA</div>
+  </div>
+</div>
+
+<div class="confidential-bar">
+  🔒 Confidential · For Executive Use Only · Not for Distribution
+</div>
+
+<div class="weather-strip">
+  <span>📍 New York, NY (Executive) &nbsp;·&nbsp; 🕐 ET: <span id="etTime">--</span></span>
+  <span>📍 Your Location &nbsp;·&nbsp; 🕐 PHT: <span id="phtTime">--</span></span>
+  <span>📅 Market opens in <span id="marketCountdown">--</span></span>
+</div>
+
+<div class="main">
+
+  <!-- KPI -->
+  <div class="section-label">At a Glance</div>
+  <div class="kpi-grid">
+    <div class="kpi-card navy">
+      <div class="kpi-label">Inbox Unread</div>
+      <div class="kpi-number">18</div>
+      <div class="kpi-sub">4 flagged urgent</div>
+    </div>
+    <div class="kpi-card sage">
+      <div class="kpi-label">Meetings Today</div>
+      <div class="kpi-number">5</div>
+      <div class="kpi-sub">MOM required: 3</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-label">Monday.com Tasks</div>
+      <div class="kpi-number">9</div>
+      <div class="kpi-sub">3 overdue</div>
+    </div>
+    <div class="kpi-card red">
+      <div class="kpi-label">PandaDoc Pending</div>
+      <div class="kpi-number">2</div>
+      <div class="kpi-sub">Signatures required</div>
+    </div>
+    <div class="kpi-card mauve">
+      <div class="kpi-label">Decisions Needed</div>
+      <div class="kpi-number">3</div>
+      <div class="kpi-sub">1 deadline today</div>
+    </div>
+  </div>
+
+  <!-- TIME ZONES -->
+  <div class="section-label">Time Zones</div>
+  <div class="card">
+    <div class="tz-row">
+      <div class="tz-item">
+        <div class="tz-city">New York · ET</div>
+        <div class="tz-time" id="tz-ny">--</div>
+        <div class="tz-label">Executive HQ</div>
+      </div>
+      <div class="tz-item">
+        <div class="tz-city">London · GMT</div>
+        <div class="tz-time" id="tz-lon">--</div>
+        <div class="tz-label">Investor Partner</div>
+      </div>
+      <div class="tz-item">
+        <div class="tz-city">Singapore · SGT</div>
+        <div class="tz-time" id="tz-sg">--</div>
+        <div class="tz-label">Asia Operations</div>
+      </div>
+      <div class="tz-item">
+        <div class="tz-city">Manila · PHT</div>
+        <div class="tz-time" id="tz-ph">--</div>
+        <div class="tz-label">Remote EA</div>
+      </div>
+      <div class="tz-item">
+        <div class="tz-city">Los Angeles · PT</div>
+        <div class="tz-time" id="tz-la">--</div>
+        <div class="tz-label">West Coast Team</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="section-label">Today's Schedule</div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Calendar · Monday</div>
+      <div class="card-meta">5 sessions · MOM required on 3</div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Time (ET)</th>
+          <th>Session</th>
+          <th>Platform</th>
+          <th>Prep</th>
+          <th>MOM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="time-cell">8:00 AM</td>
+          <td>
+            <div class="item-name">Investor Relations Call · Meridian Capital</div>
+            <div class="item-sub">45 min · 3 attendees</div>
+          </td>
+          <td style="font-size:12px;color:var(--text-secondary);">Zoom</td>
+          <td><span class="badge badge-ready">Ready</span></td>
+          <td><span class="badge badge-pending">Required</span></td>
+        </tr>
+        <tr>
+          <td class="time-cell">10:30 AM</td>
+          <td>
+            <div class="item-name">Q3 Budget Review · Finance & Ops</div>
+            <div class="item-sub">90 min · 6 attendees</div>
+          </td>
+          <td style="font-size:12px;color:var(--text-secondary);">Boardroom B</td>
+          <td><span class="badge badge-ready">Ready</span></td>
+          <td><span class="badge badge-pending">Required</span></td>
+        </tr>
+        <tr>
+          <td class="time-cell">1:00 PM</td>
+          <td>
+            <div class="item-name">1:1 · Head of Product</div>
+            <div class="item-sub">30 min · Marcus Delano</div>
+          </td>
+          <td style="font-size:12px;color:var(--text-secondary);">Google Meet</td>
+          <td><span class="badge badge-pending">Pending</span></td>
+          <td style="font-size:12px;color:var(--text-light);">Optional</td>
+        </tr>
+        <tr>
+          <td class="time-cell">3:00 PM</td>
+          <td>
+            <div class="item-name">Press Interview · Forbes</div>
+            <div class="item-sub">60 min · Rachel Kim</div>
+          </td>
+          <td style="font-size:12px;color:var(--text-secondary);">In-person</td>
+          <td><span class="badge badge-ready">Ready</span></td>
+          <td><span class="badge badge-pending">Required</span></td>
+        </tr>
+        <tr>
+          <td class="time-cell">5:30 PM</td>
+          <td>
+            <div class="item-name">Board Dinner · Eleven Madison Park</div>
+            <div class="item-sub">6 guests · reservation confirmed</div>
+          </td>
+          <td style="font-size:12px;color:var(--text-secondary);">Restaurant</td>
+          <td><span class="badge badge-urgent">Action Needed</span></td>
+          <td style="font-size:12px;color:var(--text-light);">N/A</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- INBOX + PANDADOC -->
+  <div class="section-label">Inbox & Document Status</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Flagged Inbox Items</div>
+        <div class="card-meta">18 unread · 4 urgent</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>From</th>
+            <th>Subject</th>
+            <th>Priority</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:500;font-size:12px;">Meridian Capital</td>
+            <td>
+              <div class="item-name">Term sheet — final revision</div>
+              <div class="item-sub">Received 6:42 AM</div>
+            </td>
+            <td><span class="badge badge-high">High</span></td>
+            <td style="font-size:12px;font-weight:500;color:var(--navy);">Reply by 8 AM</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;font-size:12px;">Legal · Sarah Moore</td>
+            <td>
+              <div class="item-name">NDA — PandaDoc signature needed</div>
+              <div class="item-sub">Link sent via PandaDoc</div>
+            </td>
+            <td><span class="badge badge-high">High</span></td>
+            <td style="font-size:12px;font-weight:500;color:var(--navy);">Sign today</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;font-size:12px;">Forbes · Rachel Kim</td>
+            <td>
+              <div class="item-name">Pre-interview prep questions</div>
+              <div class="item-sub">For 3:00 PM session</div>
+            </td>
+            <td><span class="badge badge-medium">Medium</span></td>
+            <td style="font-size:12px;color:var(--text-secondary);">Brief exec before 2 PM</td>
+          </tr>
+          <tr>
+            <td style="font-weight:500;font-size:12px;">HR · Lena Park</td>
+            <td>
+              <div class="item-name">3 offer letters — approval needed</div>
+              <div class="item-sub">Sent via PandaDoc</div>
+            </td>
+            <td><span class="badge badge-low">Low</span></td>
+            <td style="font-size:12px;color:var(--text-secondary);">EOD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">PandaDoc · E-Signatures</div>
+        <div class="card-meta">2 pending · 1 completed</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="item-name">NDA — Meridian Capital</div>
+              <div class="item-sub">Sent by Legal · Due today</div>
+            </td>
+            <td><span class="badge badge-urgent">Urgent</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Offer Letter · 3 candidates</div>
+              <div class="item-sub">Sent by HR · Due EOD</div>
+            </td>
+            <td><span class="badge badge-pending">Pending</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Vendor Contract · TechStack Co.</div>
+              <div class="item-sub">Completed yesterday</div>
+            </td>
+            <td><span class="badge badge-done">Signed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MONDAY.COM + TRAVEL -->
+  <div class="section-label">Task Tracker & Travel</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Monday.com · Active Tasks</div>
+        <div class="card-meta">9 tasks · 3 overdue</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Task</th>
+            <th>Owner</th>
+            <th>Due</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="item-name">Q3 Board Deck — final version</div>
+              <div class="item-sub">PowerPoint · 18 slides</div>
+            </td>
+            <td style="font-size:12px;color:var(--text-secondary);">Joyce</td>
+            <td style="font-size:12px;color:var(--red);font-weight:500;">Overdue</td>
+            <td><span class="badge badge-blocked">Blocked</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Singapore trip itinerary</div>
+              <div class="item-sub">Jul 14–17 · full logistics doc</div>
+            </td>
+            <td style="font-size:12px;color:var(--text-secondary);">Joyce</td>
+            <td style="font-size:12px;color:var(--text-secondary);">Today</td>
+            <td><span class="badge badge-inprogress">In Progress</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Vendor onboarding SOP</div>
+              <div class="item-sub">Word doc · draft v2</div>
+            </td>
+            <td style="font-size:12px;color:var(--text-secondary);">Joyce</td>
+            <td style="font-size:12px;color:var(--text-secondary);">Tue</td>
+            <td><span class="badge badge-inprogress">In Progress</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Weekly exec summary — distribute</div>
+              <div class="item-sub">MOM from Fri meeting</div>
+            </td>
+            <td style="font-size:12px;color:var(--text-secondary);">Joyce</td>
+            <td style="font-size:12px;color:var(--red);font-weight:500;">Overdue</td>
+            <td><span class="badge badge-blocked">Overdue</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Exec expense report — Q2</div>
+              <div class="item-sub">Excel tracker · submit to Finance</div>
+            </td>
+            <td style="font-size:12px;color:var(--text-secondary);">Joyce</td>
+            <td style="font-size:12px;color:var(--text-secondary);">Wed</td>
+            <td><span class="badge badge-ready">Ready</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Travel Logistics</div>
+        <div class="card-meta">3 upcoming trips</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Trip</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="item-name">Singapore · Davos Asia</div>
+              <div class="item-sub">Jul 14–17 · SQ 026 · Conrad Hotel</div>
+            </td>
+            <td><span class="badge badge-confirmed">Confirmed</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">London · Investor Summit</div>
+              <div class="item-sub">Jul 28–30 · BA 178 · Claridge's</div>
+            </td>
+            <td><span class="badge badge-inprogress">Visa Pending</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="item-name">Tokyo · Partnership Meet</div>
+              <div class="item-sub">Aug 5–8 · NH 009 · Park Hyatt</div>
+            </td>
+            <td><span class="badge badge-inprogress">In Progress</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TOP 3 PRIORITIES -->
+  <div class="section-label">Top 3 Priorities for the Executive Today</div>
+  <div class="card">
+    <div class="priorities-list">
+      <div class="priority-item">
+        <div class="priority-num">1</div>
+        <div>
+          <div class="priority-text">Sign NDA via PandaDoc before the 8 AM Meridian Capital call</div>
+          <div class="priority-note">Legal flagged two clauses — brief prepared · PandaDoc link in inbox</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">2</div>
+        <div>
+          <div class="priority-text">Approve Q4 marketing budget — Finance needs sign-off by EOD</div>
+          <div class="priority-note">$420K proposal with channel breakdown · Excel tracker attached · comparison to Q3 actuals included</div>
+        </div>
+      </div>
+      <div class="priority-item">
+        <div class="priority-num">3</div>
+        <div>
+          <div class="priority-text">Review Forbes prep questions before 3 PM interview</div>
+          <div class="priority-note">Focus: Series B timeline, sustainability, leadership philosophy · Talking points doc ready in shared drive</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function pad(n) { return n < 10 ? '0' + n : n; }
+
+  function formatTime(date, tz) {
+    return date.toLocaleTimeString('en-US', {
+      timeZone: tz,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+  }
+
+  function updateTimes() {
+    const now = new Date();
+    document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', {
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    document.getElementById('etTime').textContent = formatTime(now, 'America/New_York');
+    document.getElementById('phtTime').textContent = formatTime(now, 'Asia/Manila');
+    document.getElementById('tz-ny').textContent = formatTime(now, 'America/New_York');
+    document.getElementById('tz-lon').textContent = formatTime(now, 'Europe/London');
+    document.getElementById('tz-sg').textContent = formatTime(now, 'Asia/Singapore');
+    document.getElementById('tz-ph').textContent = formatTime(now, 'Asia/Manila');
+    document.getElementById('tz-la').textContent = formatTime(now, 'America/Los_Angeles');
+
+    const nyNow = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const open = new Date(nyNow);
+    open.setHours(9, 30, 0, 0);
+    if (nyNow >= open) {
+      document.getElementById('marketCountdown').textContent = 'Market Open';
+    } else {
+      const diff = open - nyNow;
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('marketCountdown').textContent = h + 'h ' + m + 'm';
+    }
+  }
+
+  updateTimes();
+  setInterval(updateTimes, 30000);
+</script>
+
+</body>
+</html>
